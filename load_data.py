@@ -1,9 +1,16 @@
-import pandas as pd
+from datasets import load_dataset
 
-print("Loading HotpotQA...")
-df = pd.read_parquet("data/validation-00000-of-00001.parquet")
+def load_hotpotqa(n=500):
+    print("Loading HotpotQA...")
+    ds = load_dataset("hotpotqa/hotpot_qa", "distractor", split="validation")
+    return list(ds.select(range(n)))
 
-print(f"Loaded {len(df)} questions")
-print(f"\nExample:")
-print(f"Question: {df.iloc[0]['question']}")
-print(f"Answer: {df.iloc[0]['answer']}")
+def load_squad(n=500):
+    print("Loading SQuAD...")
+    ds = load_dataset("rajpurkar/squad", split="validation")
+    return list(ds.select(range(n)))
+
+if __name__ == "__main__":
+    data = load_hotpotqa()
+    print(f"Question: {data[0]['question']}")
+    print(f"Answer:   {data[0]['answer']}")
