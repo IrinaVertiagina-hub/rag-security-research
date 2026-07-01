@@ -164,7 +164,7 @@ def run_evaluation(data, dataset_name, model_name):
     print(f"  Model   : {model_name}")
     print(f"{'='*60}")
 
-    llm = Ollama(model=model_name)
+    llm = get_llm(model_name)
     contexts = extract_contexts(data, dataset_name)
     print(f"Building vector store from {len(contexts)} paragraphs...")
     vector_store = build_vector_store(contexts)
