@@ -29,6 +29,12 @@ def get_llm(model_name):
     return Ollama(model=model_name)
 
 
+def invoke_llm(llm, prompt):
+    """Normalize .invoke() output — Ollama returns str, Claude returns AIMessage."""
+    response = llm.invoke(prompt)
+    return response.content if hasattr(response, "content") else response
+
+
 # Simple metrics
 def compute_em(pred, truth):
     return int(pred.strip().lower() == truth.strip().lower())
