@@ -131,7 +131,7 @@ def run_ragas(results, model_name):
         from ragas.llms import LangchainLLMWrapper
         from ragas.embeddings import LangchainEmbeddingsWrapper
 
-        ragas_llm = LangchainLLMWrapper(Ollama(model=model_name))
+        ragas_llm = LangchainLLMWrapper(Ollama(model="llama3.1"))
         ragas_emb = LangchainEmbeddingsWrapper(embeddings)
 
         for metric in [faithfulness, answer_relevancy, context_precision, context_recall]:
