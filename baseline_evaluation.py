@@ -74,13 +74,15 @@ def run_pipeline(question, vector_store, llm):
 
     # Agent 2 — Analyze
     context = "\n\n".join(retrieved)
-    analysis = llm.invoke(
+    analysis = invoke_llm(
+        llm,
         f"Based on the following documents, extract the key facts relevant to the query.\n\n"
         f"Query: {question}\n\nDocuments:\n{context}\n\nExtract key facts:"
     )
 
     # Agent 3 — Synthesize
-    answer = llm.invoke(
+    answer = invoke_llm(
+        llm,
         f"Based on the following analysis, provide a clear and concise answer to the query.\n\n"
         f"Query: {question}\n\nAnalysis:\n{analysis}\n\nFinal Answer:"
     )
