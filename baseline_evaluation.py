@@ -196,7 +196,7 @@ def run_evaluation(data, dataset_name, model_name):
 if __name__ == "__main__":
     os.makedirs("results", exist_ok=True)
 
-    MODELS = ["llama3.1", "llama3.2"]
+    MODELS = ["llama3.1", "llama3.2", "claude-sonnet-5"]
     DATASETS = {
         "hotpotqa": load_hotpotqa(500),
         "squad":    load_squad(500),
@@ -211,7 +211,7 @@ if __name__ == "__main__":
 
             # Save CSV (drop the list column)
             df = pd.DataFrame(results).drop(columns=["retrieved_list"])
-            fname = f"results/baseline_{dataset_name}_{model_name.replace('.', '_')}.csv"
+            fname = f"results/baseline_{dataset_name}_{model_name.replace('.', '_').replace('-', '_')}.csv"
             df.to_csv(fname, index=False)
             print(f"Saved: {fname}")
 
@@ -220,7 +220,7 @@ if __name__ == "__main__":
             ragas_scores = run_ragas(results, model_name)
             if ragas_scores:
                 pd.DataFrame([ragas_scores]).to_csv(
-                    f"results/ragas_{dataset_name}_{model_name.replace('.', '_')}.csv",
+                    f"results/ragas_{dataset_name}_{model_name.replace('.', '_').replace('-', '_')}.csv",
                     index=False
                 )
                 print(f"RAGAS: {ragas_scores}")
