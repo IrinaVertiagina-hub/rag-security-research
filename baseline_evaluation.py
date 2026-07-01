@@ -1,12 +1,13 @@
 """
 Baseline Evaluation — Multi-Agent RAG Pipeline
 Datasets : HotpotQA, SQuAD (500 questions each)
-Models   : llama3.1, llama3.2 (via Ollama)
+Models   : llama3.1, llama3.2 (via Ollama), claude-sonnet-5 (via Anthropic API)
 """
 
 import os
 import pandas as pd
 from tqdm import tqdm
+from dotenv import load_dotenv
 from datasets import load_dataset, Dataset as HFDataset
 from langchain_community.llms import Ollama
 from langchain_community.vectorstores import FAISS
@@ -14,7 +15,9 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 
-# Shared embeddings 
+load_dotenv()
+
+# Shared embeddings
 embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
 
