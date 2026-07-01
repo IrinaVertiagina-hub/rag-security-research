@@ -10,6 +10,7 @@ from tqdm import tqdm
 from dotenv import load_dotenv
 from datasets import load_dataset, Dataset as HFDataset
 from langchain_community.llms import Ollama
+from langchain_anthropic import ChatAnthropic
 from langchain_community.vectorstores import FAISS
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -21,7 +22,14 @@ load_dotenv()
 embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
 
-# Simple metrics 
+def get_llm(model_name):
+    """Return the right LLM object depending on model name."""
+    if model_name.startswith("claude"):
+        return ChatAnthropic(model=model_name, api_key=os.environ["ANTHROPIC_API_KEY"])
+    return Ollama(model=model_name)
+
+
+# Simple metrics
 def compute_em(pred, truth):
     return int(pred.strip().lower() == truth.strip().lower())
 
