@@ -22,7 +22,8 @@ vector_store = create_vector_store(documents)
 retrieved = retrieve(query, vector_store)
 print(f"Step 1 - Retrieved {len(retrieved)} documents")
 
-# Step 2: Analyze
+# Step 2: Analyzels
+
 analysis = analyze(query, retrieved)
 print(f"Step 2 - Analysis done")
 
